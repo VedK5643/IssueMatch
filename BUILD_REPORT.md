@@ -12,12 +12,12 @@ I checked data availability first. I built the historical features alongside col
 | 2. Clean | 02_preprocessing.ipynb, prepare.py | Keep open, unassigned, unlocked tasks with recent updates and a recognized skill. Inspect rejected labels and the effect of duplicate IDs. |
 | 3. Explore | 03_eda.ipynb | Compare repository coverage by skill. An issue can be years old even if somebody updated it yesterday. |
 | 4. Create the target | 04_feature_engineering.ipynb | Pick one observation time per issue. Find its most recent open or closed state. Count only comments already present when building features. |
-| 5. Read skills | 05_skill_extraction.ipynb, skills.py | Split the alias file, prefer longer names, preserve C++ and C#, and let users correct the suggestions. |
-| 6. Rank | 06_recommendation_system.ipynb, recommend.py | Compute the weighted alternative by hand. Check how the first five positions change when another person starts a task. |
+| 5. Read skills | 05_skill_extraction.ipynb, issuematch/skills.py | Split the alias file, prefer longer names, preserve C++ and C#, and let users correct the suggestions. |
+| 6. Rank | 06_recommendation_system.ipynb, issuematch/recommend.py | Compute the weighted alternative by hand. Check how the first five positions change when another person starts a task. |
 | 7. Train | 07_modeling.ipynb | Separate development, validation and test dates. Compare a project rate with logistic regression, random forest and XGBoost. |
 | 8. Choose the ranker | 08_ranking_evaluation.ipynb | Compare recency, TF-IDF and the weighted alternative on the same skill searches. Simulate repeated searches. |
 | 9. Evaluate the forecast | 09_activity_evaluation.ipynb | Check probability error, calibration and project overlap. Decide whether to display the estimate. |
-| 10. Serve and test | app.py, activity.py, static/, test_project.py | Trace a request from the browser through FastAPI to rank(). Test filters, consent, shared activity, deletion and expired records. |
+| 10. Serve and test | app.py, issuematch/activity.py, static/, tests/test_project.py | Trace a request from the browser through FastAPI to rank(). Test filters, consent, shared activity, deletion and expired records. |
 
 ## Why the site uses TF-IDF
 

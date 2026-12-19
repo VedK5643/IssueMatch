@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from skills import extract_skills
+from issuematch.skills import extract_skills
 
 
 def task_type(text):

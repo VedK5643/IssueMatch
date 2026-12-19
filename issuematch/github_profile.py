@@ -1,7 +1,7 @@
 import re
 import requests
 
-from skills import extract_skills
+from issuematch.skills import extract_skills
 
 
 def public_skills(handle):

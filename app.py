@@ -8,10 +8,10 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-import activity
-from github_profile import public_skills
-from recommend import rank, by_id, issues
-from skills import skills, extract_skills, read_upload
+from issuematch import activity
+from issuematch.github_profile import public_skills
+from issuematch.recommend import rank, by_id, issues
+from issuematch.skills import skills, extract_skills, read_upload
 
 app = FastAPI(title="IssueMatch")
 app.mount("/static", StaticFiles(directory="static"), name="static")

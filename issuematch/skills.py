@@ -7,7 +7,7 @@ from pypdf import PdfReader
 
 
 aliases = {}
-for line in Path("skills.txt").read_text(encoding="utf-8").splitlines():
+for line in Path(__file__).with_name("skills.txt").read_text(encoding="utf-8").splitlines():
     names = line.split("|")
     for name in names:
         aliases[name.lower()] = names[0]

@@ -7,11 +7,11 @@ from uuid import uuid4
 
 from fastapi.testclient import TestClient
 
-import activity
+from issuematch import activity
 from app import app
 from collect import clean_text, get_issues
-from recommend import rank, issues
-from skills import extract_skills, read_upload
+from issuematch.recommend import rank, issues
+from issuematch.skills import extract_skills, read_upload
 
 
 client = TestClient(app)
@@ -56,7 +56,7 @@ class TestProject(unittest.TestCase):
             read_upload(b"file", "pdf")
 
     def test_github(self):
-        with patch("github_profile.requests.get") as request:
+        with patch("issuematch.github_profile.requests.get") as request:
             request.return_value.json.return_value = [
                 {"fork": False, "topics": ["react"], "language": "JavaScript"},
                 {"fork": True, "topics": [], "language": "Python"}
@@ -109,7 +109,7 @@ class TestProject(unittest.TestCase):
         self.assertEqual(activity.counts("other"), {})
 
     def test_expiry(self):
-        with patch("activity.time.time",return_value=1):
+        with patch("issuematch.activity.time.time",return_value=1):
             activity.record("one", [1], "working")
         self.assertEqual(activity.counts("two"), {})
 

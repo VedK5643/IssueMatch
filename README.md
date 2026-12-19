@@ -30,7 +30,7 @@ The site processes uploads in memory. Use trusted files only. Local PDF input su
 ## How it works
 
 - `collect.py` queries the [GitHub issue search API](https://docs.github.com/en/rest/search/search#search-issues-and-pull-requests). It takes up to 100 recent records for each of 26 searches. Results overlap, and popular projects can be overrepresented.
-- `prepare.py` deduplicates, screens labels and availability, estimates task type and extracts skills from issue text. `skills.py` reads `skills.txt`. Each line holds a display name followed by optional aliases separated with a vertical bar.
+- `prepare.py` deduplicates, screens labels and availability, estimates task type and extracts skills from issue text. `skills.py` reads `issuematch/skills.txt`. Each line holds a display name followed by optional aliases separated with a vertical bar.
 - `recommend.py` builds a sparse TF-IDF index once at startup. It ranks eligible issues by the best cosine similarity among matched skill queries. An unrelated skill cannot dilute the best match. Each repository gets at most two places.
 - `activity.py` keeps optional activity in SQLite. Set `DATABASE_URL` to a PostgreSQL connection string to share it across processes. Use a dedicated empty database or schema and keep the connection string out of source control.
 - `app.py` validates requests and passes them to these functions. The HTML, CSS and JavaScript live in `static/`. The site never writes to a GitHub issue.
@@ -45,7 +45,7 @@ Other visitors' activity lowers a score by up to 0.12 for views and 0.30 for wor
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-.\.venv\Scripts\python.exe -m unittest test_project
+.\.venv\Scripts\python.exe -m unittest discover -s tests
 .\.venv\Scripts\python.exe -m jupyterlab
 ```
 
