@@ -5,6 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 from uuid import uuid4
 
+import requests
 from fastapi.testclient import TestClient
 
 from issuematch import activity
@@ -63,6 +64,17 @@ class TestProject(unittest.TestCase):
             ]
             self.assertEqual(client.post("/profile",json="example").json(),["JavaScript","React"])
         self.assertEqual(client.post("/profile",json="../other").status_code,422)
+
+    def test_github_errors(self):
+        with patch("issuematch.github_profile.requests.get") as request:
+            response = requests.Response()
+            request.return_value = response
+            response.status_code = 404
+            self.assertEqual(client.post("/profile", json="example").status_code, 404)
+            response.status_code = 429
+            self.assertEqual(client.post("/profile", json="example").status_code, 503)
+            request.side_effect = requests.Timeout()
+            self.assertEqual(client.post("/profile", json="example").status_code, 503)
 
     def test_catalogue(self):
         self.assertEqual(len(issues), len({row["id"] for row in issues}))

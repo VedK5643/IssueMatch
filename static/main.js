@@ -133,18 +133,41 @@ el("dialog").onclose = () => {
     el("handle").value = ""
 }
 
+async function readSkills(body, format) {
+    const response = await fetch("/parse?extension=" + encodeURIComponent(format), {method:"POST", body})
+    const names = await response.json()
+    if (!response.ok) throw Error(names.detail)
+    return names
+}
+
+async function githubSkills(input) {
+    const handle = input.replace(/^@|^(https?:\/\/)?(www\.)?github\.com\//i, "").replace(/\/$/, "")
+    if (!/^[a-zA-Z0-9-]{1,39}$/.test(handle)) throw Error("Enter a GitHub username or profile link.")
+
+    const url = "https://api.github.com/users/" + handle + "/repos?sort=pushed&per_page=30"
+    let response
+    try {
+        response = await fetch(url, {signal: AbortSignal.timeout(8000)})
+    } catch {
+        return api("/profile", handle)
+    }
+    if (response.status === 404) throw Error("GitHub username not found.")
+    if (!response.ok) return api("/profile", handle)
+
+    const repos = await response.json()
+    const terms = []
+    for (const repo of repos) {
+        if (!repo.fork) terms.push(repo.language, ...(repo.topics || []))
+    }
+    return readSkills(terms.join(", "), "txt")
+}
+
 async function importSkills(body, format) {
     el("parseStatus").textContent = "Checking skills…"
     try {
-        let names
-        if (format === "github") {
-            names = await api("/profile", body)
-        } else {
-            const response = await fetch("/parse?extension=" + encodeURIComponent(format), {method:"POST", body})
-            names = await response.json()
-            if (!response.ok) throw Error(names.detail)
-        }
+        const names = format === "github" ? await githubSkills(body) : await readSkills(body, format)
         if (!el("dialog").open) return
+        if (!names.length && format === "github") throw Error("No matching skills in recent public repositories. Try pasting your skills.")
         if (!names.length) throw Error("No supported skills found. Try a shorter list or add them manually.")
         if (names.length > 100) throw Error("Please narrow the list to 100 skills.")
         chosen.clear()
@@ -159,7 +182,12 @@ async function importSkills(body, format) {
 }
 
 el("read").onclick = () => importSkills(el("paste").value, "txt")
-el("lookup").onclick = () => importSkills(el("handle").value.trim(), "github")
+el("github").onsubmit = async event => {
+    event.preventDefault()
+    el("lookup").disabled = true
+    await importSkills(el("handle").value.trim(), "github")
+    el("lookup").disabled = false
+}
 el("file").onchange = () => {
     const file = el("file").files[0]
     if (file) importSkills(file, file.name.split(".").pop().toLowerCase())

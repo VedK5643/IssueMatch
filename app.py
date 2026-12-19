@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 from typing import Literal
 from uuid import UUID
 
+import requests
 from fastapi import Body, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -71,6 +72,10 @@ async def parse(request: Request, extension: str = "txt"):
 def profile(handle: str = Body()):
     try:
         return public_skills(handle)
+    except requests.RequestException as error:
+        if error.response is not None and error.response.status_code == 404:
+            raise HTTPException(404, "GitHub username not found.")
+        raise HTTPException(503, "GitHub is unavailable. Try again later or paste your skills.")
     except ValueError as error:
         raise HTTPException(422, str(error))
 

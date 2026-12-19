@@ -126,8 +126,11 @@
     <input type="file" id="file" accept=".pdf,.md,.csv,.txt">
     <hr>
     <label for="handle">Import from GitHub</label>
-    <div class="inline"><input id="handle" placeholder="Public username"><button id="lookup" class="outline">Import</button></div>
-    <p class="small">Uses languages and topics from recent public repositories. You can edit all suggestions.</p>
+    <form class="inline" id="github">
+      <input id="handle" placeholder="Username or profile link" required>
+      <button id="lookup" class="outline">Import</button>
+    </form>
+    <p class="small">Your browser asks GitHub for public repositories. We use their languages and topics to suggest skills.</p>
     <p role="status" id="parseStatus"></p>
   </dialog>
 </body>
