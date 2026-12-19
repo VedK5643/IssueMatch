@@ -1,0 +1,11 @@
+.venv/
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.tmp
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+graphify-out/

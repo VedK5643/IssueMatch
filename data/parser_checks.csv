@@ -1,0 +1,41 @@
+text,expected
+"JavaScript, C++, C#",JavaScript|C++|C#
+"Java, Spring Boot",Java|Spring Boot
+"React.js/TS, nodejs",React|TypeScript|Node.js
+"Golang, R, C",Go|R|C
+"sklearn / NumPy / scipy",scikit-learn|NumPy|SciPy
+"Open source developer",
+"Go to the next page",
+"MongoDB, SQLAlchemy",MongoDB|SQLAlchemy
+"postgres, POSTGRESQL",PostgreSQL
+"HTML5 CSS3 Vue.js",HTML|CSS|Vue
+"contact python@example.org",
+"React Native Android",React Native|Android
+"Unit testing and pytest",Testing|pytest
+"CI/CD with GitHub Actions",CI/CD|GitHub Actions
+"Cloud platforms AWS Azure",AWS|Azure
+"Figma a11y",Figma|Accessibility
+"TypeScript JavaScript",TypeScript|JavaScript
+"Fast API + XGBoost",FastAPI|XGBoost
+"ReactJS and Redux",React
+"Data analysis, ML",Data Analysis|Machine Learning
+"OOP with C/C++",Object Oriented Programming|C|C++
+"ASP.NET and C Sharp",ASP.NET|C#
+"go, rust",Go|Rust
+"VueJS and TailwindCSS",Vue|Tailwind CSS
+"React to feedback",
+"HTML documentation",HTML|Documentation
+"JS and Node.js",JavaScript|Node.js
+"Azure / AWS / GCP",Azure|AWS|GCP
+"python 3.12",Python
+"RStudio and R",R
+"Scala.js",Scala.js
+"SQL and MySQL",SQL|MySQL
+"SQLite vs PostGIS",SQLite|PostGIS
+"Ruby on Rails",Rails
+"Worked on spring projects",
+"Technical writing and Markdown",Documentation|Markdown
+"Linux and bash",Linux|Bash
+"A Java developer",Java
+"CMake and C++17",CMake|C++
+"scikit learn and SciPy",scikit-learn|SciPy

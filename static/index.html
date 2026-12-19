@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IssueMatch — Explore open source</title>
+  <script>
+    const systemTheme = matchMedia("(prefers-color-scheme: dark)")
+    const preferredTheme = localStorage.getItem("theme")
+    document.documentElement.dataset.theme = preferredTheme || (systemTheme.matches ? "dark" : "light")
+  </script>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/main.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16l-6-4-6 4Z"/></symbol>
+    <symbol id="repo" viewBox="0 0 24 24"><path d="M5 19V5a2 2 0 0 1 2-2h12v14H7a2 2 0 0 0 0 4h12v-4M9 7v5"/></symbol>
+    <symbol id="comments" viewBox="0 0 24 24"><path d="M20 12c0 4-3.6 7-8 7a9 9 0 0 1-3.8-.8L4 20l1.3-4C4.5 15 4 13.6 4 12c0-4.2 3.6-7.5 8-7.5s8 3.3 8 7.5Z"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <defs><linearGradient id="blue" x2="0" y2="1"><stop stop-color="#4aaaff"/><stop offset="1" stop-color="#0063e6"/></linearGradient></defs>
+          <rect width="32" height="32" rx="9" fill="url(#blue)"/>
+          <g stroke="white" stroke-width="2">
+            <path d="M10.5 11v10m0 0c0-6 11-1 11-10"/>
+            <circle cx="10.5" cy="8.5" r="2.5"/><circle cx="10.5" cy="23.5" r="2.5"/><circle cx="21.5" cy="8.5" r="2.5"/>
+          </g>
+        </svg>IssueMatch
+      </div>
+      <nav aria-label="Issues">
+        <button class="selected" id="explore" aria-pressed="true">Explore</button>
+        <button id="saved" aria-pressed="false">Saved <span id="savedCount">0</span></button>
+      </nav>
+      <div class="tools">
+        <span id="date"></span>
+        <button id="theme" class="icon" aria-label="Switch to dark mode">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A8.8 8.8 0 0 1 10 3.5 8.7 8.7 0 1 0 20.5 14Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Find your next contribution.</h1>
+        <p id="summary">Loading the issue catalogue…</p>
+      </div>
+      <svg class="branches" aria-hidden="true" viewBox="0 0 330 100" fill="none" stroke-width="2.5">
+        <defs>
+          <linearGradient id="line" gradientUnits="userSpaceOnUse" x2="330">
+            <stop stop-color="currentColor" stop-opacity="0"/>
+            <stop offset=".22" stop-color="currentColor"/>
+            <stop offset=".82" stop-color="currentColor"/>
+            <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 50H330" stroke="url(#line)" opacity=".45"/>
+        <path d="M58 50c44 0 36-34 80-34h67c44 0 36 34 80 34" stroke="currentColor"/>
+        <path d="M106 50c44 0 36 34 80 34h67" stroke="currentColor" opacity=".55"/>
+        <g class="nodes" stroke="currentColor">
+          <circle cx="58" cy="50" r="6"/><circle cx="138" cy="16" r="6"/><circle cx="205" cy="16" r="6"/><circle cx="285" cy="50" r="6"/>
+          <circle cx="106" cy="50" r="6"/><circle cx="186" cy="84" r="6"/><circle cx="253" cy="84" r="6"/>
+        </g>
+        <circle cx="206" cy="50" r="19" fill="currentColor" opacity=".12"/>
+        <circle cx="206" cy="50" r="14" fill="url(#blue)"/><path stroke="white" stroke-linecap="round" stroke-linejoin="round" d="m200 50 4 4 8-9"/>
+      </svg>
+    </div>
+    <div class="layout">
+      <aside>
+        <div class="row"><h2>Your skills</h2><button id="clear" class="link">Clear</button></div>
+        <div class="panel">
+          <p class="small" id="profileNote"></p>
+          <div id="chips"></div>
+          <form class="inline" id="add">
+            <input aria-label="Add a skill" id="skill" list="options" autocomplete="off" placeholder="Add a skill…">
+            <datalist id="options"></datalist>
+            <button class="icon" aria-label="Add skill">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+            </button>
+          </form>
+          <p class="small" id="focus"></p>
+          <div id="notice" role="status"></div>
+          <button id="upload" class="outline">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+            Import skills
+          </button>
+          <hr>
+          <label for="task">Task type</label>
+          <select id="task">
+            <option value="Any">All tasks</option><option value="Bug">Bug fixes</option><option value="Docs">Documentation</option><option value="Tests">Tests</option><option value="Feature">Features &amp; other</option>
+          </select>
+          <label class="check">Good first issues only<input type="checkbox" id="beginner" checked></label>
+          <button id="find" class="primary">Find matches
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+          </button>
+          <details>
+            <summary>Sharing &amp; preferences</summary>
+            <label class="check">Share activity anonymously<input id="sharing" type="checkbox"></label>
+            <p class="small">Record displayed issues, feedback and tasks you start under a random browser ID. Other visitors may see fewer repeat suggestions. Counts expire within 48 hours. Turn off to remove your records.</p>
+            <button class="link" id="restore">Restore dismissed issues</button>
+          </details>
+        </div>
+      </aside>
+      <section id="feed">
+        <div class="row"><h2 id="heading">Suggested issues</h2><span id="count"></span></div>
+        <p class="small" id="help"></p>
+        <div id="result" aria-live="polite"></div>
+      </section>
+    </div>
+    <footer>IssueMatch reads public GitHub data. Check the latest discussion and contribution guide before starting work.</footer>
+  </main>
+  <dialog id="dialog" aria-labelledby="importTitle">
+    <div class="row"><h2 id="importTitle">Import skills</h2><button id="close" class="icon" aria-label="Close">×</button></div>
+    <p class="small">Imported skills replace your list. You can edit them before searching.</p>
+    <label for="paste">Paste a list or résumé text</label>
+    <textarea id="paste" rows="3" placeholder="Java, Spring Boot, PostgreSQL…"></textarea>
+    <button class="primary" id="read">Read skills</button>
+    <hr>
+    <label for="file">Choose a file</label>
+    <p id="limits" class="small"></p>
+    <input type="file" id="file" accept=".pdf,.md,.csv,.txt">
+    <hr>
+    <label for="handle">Import from GitHub</label>
+    <div class="inline"><input id="handle" placeholder="Public username"><button id="lookup" class="outline">Import</button></div>
+    <p class="small">Uses languages and topics from recent public repositories. You can edit all suggestions.</p>
+    <p role="status" id="parseStatus"></p>
+  </dialog>
+</body>
+</html>

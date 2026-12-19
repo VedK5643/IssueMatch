@@ -1,0 +1,29 @@
+name: Refresh issue sample
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    if: github.event_name == 'workflow_dispatch' || vars.DAILY_CATALOGUE == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pandas pypdf
+      - run: python collect.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: python prepare.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalogue
+          path: data/issues.csv
+          retention-days: 2

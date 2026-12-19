@@ -1,0 +1,183 @@
+Python|Python3
+pandas
+NumPy
+SciPy
+scikit-learn|sklearn|scikit learn
+XGBoost
+Matplotlib
+Seaborn
+Streamlit
+Plotly
+Data Analysis
+Machine Learning|ML
+Deep Learning
+Data Science
+Classification
+Regression
+Feature Engineering
+NLP|natural language processing
+Statistics
+PyTorch
+TensorFlow
+Jupyter|Jupyter Notebook
+FastAPI|Fast API
+Flask
+Django
+REST API|REST APIs
+JavaScript|JS
+TypeScript|TS
+React|ReactJS|React.js
+React Native
+HTML|HTML5
+CSS|CSS3
+Angular
+Vue|Vue.js|VueJS
+Node.js|NodeJS|Node JS
+Next.js|NextJS
+Express.js|ExpressJS
+Jest
+Tailwind CSS|Tailwind|TailwindCSS
+Java
+Spring Boot|SpringBoot
+Spring
+JUnit
+Kotlin
+Android
+Swift
+iOS
+Flutter
+Dart
+C
+C++|CPP
+CMake
+C#|C Sharp
+.NET|dotnet|dot net
+Go|Golang
+Rust
+R
+PHP
+Laravel
+Ruby
+Rails|Ruby on Rails
+Scala
+SQL
+PostgreSQL|Postgres
+PostGIS
+SQLite
+MySQL
+MongoDB
+Redis
+Docker
+Kubernetes|K8s
+GitHub Actions
+GitHub
+Git
+Linux
+Bash
+AWS|Amazon Web Services
+Azure
+GCP|Google Cloud
+CI/CD
+pytest
+Testing|QA
+Figma
+UI Design|User interface design
+UX Design|User experience design
+Accessibility|a11y|WCAG
+Documentation|Technical Writing|Docs
+Markdown
+Power BI|PowerBI
+Tableau
+Excel
+Spark|PySpark|Apache Spark
+Airflow
+Bash scripting
+GraphQL
+Svelte
+Sass
+Elasticsearch
+TensorFlow Lite
+Computer Vision
+Supabase
+Firebase
+QGIS
+OpenStreetMap|OSM
+Object Oriented Programming|OOP
+Feature Extraction
+Cross Validation|Cross-Validation
+PowerShell
+Nextcloud
+ScalaTest
+Haskell
+Scala.js
+Graph Databases
+OpenCV
+JAX
+Vite
+Nuxt.js|Nuxt
+Fastify
+Tailwind UI
+SvelteKit
+TSX
+Gradle
+Maven
+Bootstrap
+F#|F sharp
+Electron
+JupyterLab
+Selenium
+Playwright
+Amazon S3
+Prisma
+Apache Kafka|Kafka
+RabbitMQ
+Terraform
+WebAssembly|WASM
+D3.js
+Plotting
+EDA|Exploratory Data Analysis
+Data Visualization
+Power Query
+LaTeX
+Jira
+Blender
+Unity
+Jenkins
+Tauri
+Godot
+Solidity
+Elixir
+Julia
+Perl
+Lua
+Drupal
+WordPress
+Sphinx
+Storybook
+CSS Modules
+Linux Kernel
+OpenAPI|Swagger
+API Testing
+Vitest
+ASP.NET
+RubyGems
+Shiny
+Cloudflare
+Vercel
+BigQuery
+Snowflake
+Superset
+DuckDB
+Pydantic
+SQLAlchemy
+Celery
+Polars
+Keras
+Data Engineering
+dbt
+WebSockets
+PyPI
+Jupyter Notebook Extension
+Rustdoc
+Smart Contracts
+Game Development
