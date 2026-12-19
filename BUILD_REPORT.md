@@ -8,8 +8,8 @@ I checked data availability first. I built the historical features alongside col
 
 | Step | Open | What to check |
 | --- | --- | --- |
-| 1. Collect | 01_data_collection.ipynb, collect.py, history.sql | Why 26 searches produce 2,600 rows but only 2,364 distinct issues. Compare the live sample with the historical event table. |
-| 2. Clean | 02_preprocessing.ipynb, prepare.py | Keep open, unassigned, unlocked tasks with recent updates and a recognized skill. Inspect rejected labels and the effect of duplicate IDs. |
+| 1. Collect | 01_data_collection.ipynb, pipeline/collect.py, pipeline/history.sql | Why 26 searches produce 2,600 rows but only 2,364 distinct issues. Compare the live sample with the historical event table. |
+| 2. Clean | 02_preprocessing.ipynb, pipeline/prepare.py | Keep open, unassigned, unlocked tasks with recent updates and a recognized skill. Inspect rejected labels and the effect of duplicate IDs. |
 | 3. Explore | 03_eda.ipynb | Compare repository coverage by skill. An issue can be years old even if somebody updated it yesterday. |
 | 4. Create the target | 04_feature_engineering.ipynb | Pick one observation time per issue. Find its most recent open or closed state. Count only comments already present when building features. |
 | 5. Read skills | 05_skill_extraction.ipynb, issuematch/skills.py | Split the alias file, prefer longer names, preserve C++ and C#, and let users correct the suggestions. |

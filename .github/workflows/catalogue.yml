@@ -18,10 +18,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install requests pandas pypdf
-      - run: python collect.py
+      - run: python -m pipeline.collect
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - run: python prepare.py
+      - run: python -m pipeline.prepare
       - uses: actions/upload-artifact@v4
         with:
           name: catalogue

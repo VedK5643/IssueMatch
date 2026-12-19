@@ -9,7 +9,7 @@ from fastapi.testclient import TestClient
 
 from issuematch import activity
 from app import app
-from collect import clean_text, get_issues
+from pipeline.collect import clean_text, get_issues
 from issuematch.recommend import rank, issues
 from issuematch.skills import extract_skills, read_upload
 
@@ -37,7 +37,7 @@ class TestProject(unittest.TestCase):
         self.assertEqual(extract_skills("https://example.org/python sql@example.com"), [])
 
     def test_public_collection(self):
-        with patch("collect.requests.get") as request:
+        with patch("pipeline.collect.requests.get") as request:
             request.return_value.status_code = 200
             request.return_value.json.return_value = {"incomplete_results": False, "items": []}
             get_issues("language:Python", "2025-01-01")

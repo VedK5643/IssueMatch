@@ -5,7 +5,7 @@ import requests
 
 
 def download_history():
-    query = Path("history.sql").read_text()
+    query = Path(__file__).with_name("history.sql").read_text()
     response = requests.get("https://play.clickhouse.com/",
                             params={"user": "play", "query": query}, timeout=120)
     if not response.ok:

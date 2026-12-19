@@ -29,8 +29,8 @@ The site processes uploads in memory. Use trusted files only. Local PDF input su
 
 ## How it works
 
-- `collect.py` queries the [GitHub issue search API](https://docs.github.com/en/rest/search/search#search-issues-and-pull-requests). It takes up to 100 recent records for each of 26 searches. Results overlap, and popular projects can be overrepresented.
-- `prepare.py` deduplicates, screens labels and availability, estimates task type and extracts skills from issue text. `skills.py` reads `issuematch/skills.txt`. Each line holds a display name followed by optional aliases separated with a vertical bar.
+- `pipeline/collect.py` queries the [GitHub issue search API](https://docs.github.com/en/rest/search/search#search-issues-and-pull-requests). It takes up to 100 recent records for each of 26 searches. Results overlap, and popular projects can be overrepresented.
+- `pipeline/prepare.py` deduplicates, screens labels and availability, estimates task type and extracts skills from issue text. `skills.py` reads `issuematch/skills.txt`. Each line holds a display name followed by optional aliases separated with a vertical bar.
 - `recommend.py` builds a sparse TF-IDF index once at startup. It ranks eligible issues by the best cosine similarity among matched skill queries. An unrelated skill cannot dilute the best match. Each repository gets at most two places.
 - `activity.py` keeps optional activity in SQLite. Set `DATABASE_URL` to a PostgreSQL connection string to share it across processes. Use a dedicated empty database or schema and keep the connection string out of source control.
 - `app.py` validates requests and passes them to these functions. The HTML, CSS and JavaScript live in `static/`. The site never writes to a GitHub issue.
@@ -56,8 +56,8 @@ Run notebooks 01–09 in order using the same environment. Start in the project 
 Stop the server, then run these commands from the project directory in your environment.
 
 ```powershell
-python collect.py
-python prepare.py
+python -m pipeline.collect
+python -m pipeline.prepare
 python -m uvicorn app:app
 ```
 
@@ -71,6 +71,6 @@ The included GitHub Actions workflow is optional. It produces a reviewable CSV a
 
 The catalogue contains public issue titles, labels and shortened text from [GitHub](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#h-api-terms). Follow each issue link for context and attribution. Links, task categories and language matches can be wrong. Inspect the contributing instructions and code before working on any external project.
 
-The separate activity experiment uses [ClickHouse's GitHub events dataset](https://clickhouse.com/demos/explore-github-with-clickhouse-powered-real-time-analytics). The exact query is in `history.sql`. Run `python history.py` to request it again. Coverage varies over time. The experiment does not affect live ranks.
+The separate activity experiment uses [ClickHouse's GitHub events dataset](https://clickhouse.com/demos/explore-github-with-clickhouse-powered-real-time-analytics). The exact query is in `pipeline/history.sql`. Run `python -m pipeline.history` to request it again. Coverage varies over time. The experiment does not affect live ranks.
 
 `render.yaml` describes a single free web service. Review current [Render limits](https://render.com/docs/free) before deploying. Use a PostgreSQL secret for persistent activity because local files can disappear at restart. PDF upload is disabled on Render. This is a local pilot. Before offering it broadly, add request rate limits, harden the anonymous event endpoint and arrange a monitored refresh. No paid APIs are required.
