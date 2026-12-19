@@ -74,7 +74,13 @@ The collector spaces requests and respects GitHub's retry limits. A run takes se
 
 The collector searches public repositories only and masks common home folder paths in issue excerpts. Review new snapshots before publishing them. Public issues can contain personal information or logs that the filters miss.
 
-The included GitHub Actions workflow is optional. It produces a reviewable CSV artifact on manual runs or daily when you set the repository variable `DAILY_CATALOGUE` to `yes`. It has read-only repository access. To use an approved artifact replace `data/issues.csv` and restart the app. Never use the original ranking labels to score new candidates without reviewing them.
+### Daily GitHub Actions run
+
+GitHub schedules **Refresh issue sample** for 03:17 UTC (08:47 IST) each day. Set the repository variable `DAILY_CATALOGUE` to `yes` to enable collection or `no` to pause it. You can always use **Run workflow** to start a manual run.
+
+The workflow has read-only access. To publish a refresh, open **Actions → Refresh issue sample**, choose a successful run and download **catalogue** within two days. Extract and review `issues.csv`, replace `data/issues.csv`, then commit and push to `main`. If Render auto-deploy is off, choose **Manual Deploy → Deploy latest commit**. The app rebuilds its search index at startup.
+
+Review the ranking labels before using them to evaluate a new catalogue.
 
 ## Data and hosting
 
@@ -82,4 +88,21 @@ The catalogue contains public issue titles, labels and shortened text from [GitH
 
 The separate activity experiment uses [ClickHouse's GitHub events dataset](https://clickhouse.com/demos/explore-github-with-clickhouse-powered-real-time-analytics). The exact query is in `pipeline/history.sql`. Run `python -m pipeline.history` to request it again. Coverage varies over time. The experiment does not affect live ranks.
 
-`render.yaml` describes a single free web service. Review current [Render limits](https://render.com/docs/free) before deploying. Use a PostgreSQL secret for persistent activity because local files can disappear at restart. PDF upload is disabled on Render. Before offering it broadly, add request rate limits, harden the anonymous event endpoint and arrange a monitored refresh. No paid APIs are required.
+## Manual Render deployment
+
+Create a [Render web service](https://render.com/docs/deploy-fastapi) from the IssueMatch repository. FastAPI serves the frontend and API together.
+
+| Setting | Value |
+| --- | --- |
+| Branch | `main` |
+| Root directory | Leave blank |
+| Runtime | Python 3 |
+| Instance type | Free |
+| Build command | `pip install -r requirements.txt` |
+| Start command | `uvicorn app:app --host 0.0.0.0 --port $PORT` |
+| Health check path | `/options` |
+| Environment variables | `PYTHON_VERSION=3.12.10` and `OPENBLAS_NUM_THREADS=1` |
+
+Deploy the service and try a search on its public URL. PDF upload is disabled on Render. Local SQLite activity can disappear on restart. For persistent shared activity, set `DATABASE_URL` to a private PostgreSQL connection string in Render.
+
+Review [Render's free service limits](https://render.com/docs/free). Before opening the demo to a larger audience, add rate limits, protect the anonymous activity endpoint and monitor catalogue updates.
