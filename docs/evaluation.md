@@ -1,29 +1,12 @@
-# IssueMatch build report
+# How IssueMatch was evaluated
 
 IssueMatch takes a skill profile and suggests up to five real GitHub issues. The included snapshot has 1,454 tasks from 712 repositories. Of those, 833 had a good first issue label when collected. No account, API key, LLM or embedding service is required to try it locally.
-
-## Build order and study guide
-
-I checked data availability first. I built the historical features alongside collection, compared ranking methods, then connected the simplest working ranker to the app. This is the order I recommend for studying the project.
-
-| Step | Open | What to check |
-| --- | --- | --- |
-| 1. Collect | 01_data_collection.ipynb, pipeline/collect.py, pipeline/history.sql | Why 26 searches produce 2,600 rows but only 2,364 distinct issues. Compare the live sample with the historical event table. |
-| 2. Clean | 02_preprocessing.ipynb, pipeline/prepare.py | Keep open, unassigned, unlocked tasks with recent updates and a recognized skill. Inspect rejected labels and the effect of duplicate IDs. |
-| 3. Explore | 03_eda.ipynb | Compare repository coverage by skill. An issue can be years old even if somebody updated it yesterday. |
-| 4. Create the target | 04_feature_engineering.ipynb | Pick one observation time per issue. Find its most recent open or closed state. Count only comments already present when building features. |
-| 5. Read skills | 05_skill_extraction.ipynb, issuematch/skills.py | Split the alias file, prefer longer names, preserve C++ and C#, and let users correct the suggestions. |
-| 6. Rank | 06_recommendation_system.ipynb, issuematch/recommend.py | Compute the weighted alternative by hand. Check how the first five positions change when another person starts a task. |
-| 7. Train | 07_modeling.ipynb | Separate development, validation and test dates. Compare a project rate with logistic regression, random forest and XGBoost. |
-| 8. Choose the ranker | 08_ranking_evaluation.ipynb | Compare recency, TF-IDF and the weighted alternative on the same skill searches. Simulate repeated searches. |
-| 9. Evaluate the forecast | 09_activity_evaluation.ipynb | Check probability error, calibration and project overlap. Decide whether to display the estimate. |
-| 10. Serve and test | app.py, issuematch/activity.py, static/, tests/test_project.py | Trace a request from the browser through FastAPI to rank(). Test filters, consent, shared activity, deletion and expired records. |
 
 ## Why the site uses TF-IDF
 
 The index includes each title twice, a short description and normalized skill tokens. A query needs a matching skill. We take the highest cosine similarity across the selected skills, subtract a small penalty for other visitors’ recent activity and return at most two results from one repository. The score orders tasks. It does not estimate the user's chance of completing one.
 
-The comparison pooled 92 issue and skill pairs from eight single-skill searches. I graded them from their titles and excerpts during development. These are AI-assisted judgments. No independent human panel or student pilot has validated them. The same sample helped choose the ranking method.
+The comparison pooled 92 issue and skill pairs from eight single-skill searches. The grades used AI-assisted review of issue titles and excerpts. No independent human panel or student pilot has validated them. The same sample helped choose the ranking method.
 
 | Method | Precision@5 | nDCG@5 |
 | --- | ---: | ---: |
@@ -67,6 +50,6 @@ September contained 91 positives among 1,595 observations. XGBoost scored 0.0513
 
 ## What remains
 
-The project runs locally. No repository was published, no cloud database was connected and no external deployment was made. The free Render blueprint is included. The app uses the last successful data snapshot. Public availability can change before the next refresh. Hosted demos should accept text lists until PDF processing has separate resource limits.
+The app uses the last successful snapshot. Issue availability can change before the next refresh.
 
 For a first pilot, ask a small group to find an issue and explain their first step within five minutes. Compare with sorting by update time. One week later ask how many reproduced a problem, ran a test or drafted a change. Keep those outcomes separate from clicks.
