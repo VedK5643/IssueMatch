@@ -9,3 +9,8 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 graphify-out/
+.claude/
+.ua/
+.understand-anything/
+node_modules/
+*.log
