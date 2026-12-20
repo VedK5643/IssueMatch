@@ -284,6 +284,7 @@ function card(issue, isSaved) {
     const link = element("a", "View on GitHub")
     link.append(icon("external"))
     link.href = issue.url
+    link.dataset.umamiEvent = "issue-click"
     link.target = "_blank"
     link.rel = "noopener noreferrer"
     buttons.append(details)
@@ -319,7 +320,7 @@ function card(issue, isSaved) {
     return article
 }
 
-async function load(isSaved) {
+async function load(isSaved, fromSearch = false) {
     const request = ++latest
     const result = el("result")
     const active = focusSkills.size ? [...focusSkills] : [...chosen]
@@ -377,11 +378,16 @@ async function load(isSaved) {
         if (request !== latest) return
         el("count").textContent = ""
         result.textContent = "Could not load issues. Check the local server and try again."
+        return
+    }
+    if (fromSearch && window.umami?.track) {
+        window.umami.track("search")
+        for (const skill of active) window.umami.track("search-skill", {skill})
     }
 }
 
 el("find").onclick = () => {
-    load(false)
+    load(false, true)
     if (chosen.size && window.innerWidth <= 740) el("feed").scrollIntoView()
 }
 el("task").onchange = el("beginner").onchange = () => load(false)
