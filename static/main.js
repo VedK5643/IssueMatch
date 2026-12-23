@@ -406,8 +406,6 @@ async function start() {
     const date = new Date(options.collected).toLocaleDateString("en-GB", {day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})
     el("date").textContent = "Updated " + date
     el("summary").textContent = "Explore " + options.total.toLocaleString("en-US") + " issues across " + options.repos + " repositories."
-    el("limits").textContent = (options.pdf ? "Text PDF up to 2 MiB and 5 pages. " : "") + "TXT, CSV or MD up to 64 KiB. Files are processed in memory."
-    if (!options.pdf) el("file").accept = ".txt,.md,.csv"
     showProfile()
     el("profileNote").textContent = "Try these skills or import your own."
     load(false)

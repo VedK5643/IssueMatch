@@ -1,4 +1,3 @@
-import os
 from datetime import datetime, timezone
 from typing import Literal
 from uuid import UUID
@@ -51,17 +50,13 @@ def options():
     return {
         "skills": skills, "total": len(issues),
         "repos": len({issue["repo"] for issue in issues}),
-        "collected": collected, "stale": age.days >= 3,
-        "pdf": not os.getenv("RENDER")
+        "collected": collected, "stale": age.days >= 3
     }
 
 
 @app.post("/parse")
 async def parse(request: Request, extension: str = "txt"):
-    if extension == "pdf" and (os.getenv("RENDER") or request.client.host not in ["127.0.0.1", "::1", "testclient"]):
-        raise HTTPException(403, "PDF import is local only. Paste your skills instead.")
-
-    limit = 2097152 if extension == "pdf" else 65536
+    limit = 64 * 1024
     content = bytearray()
     async for chunk in request.stream():
         if len(content) + len(chunk) > limit:

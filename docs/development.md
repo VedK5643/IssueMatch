@@ -23,7 +23,7 @@ The included data works offline. GitHub profile import, opening an issue and col
 3. Try the Tests or Docs filter. Clear **Good first issues only** to include help-wanted issues.
 4. Read the issue on GitHub. Someone may have started work without being assigned. Use the bookmark for a shortlist or **Dismiss** to get a different suggestion.
 
-The site processes uploads in memory. Use trusted files only. Local PDF input supports up to five text pages and 2 MiB. Use paste or UTF-8 TXT, MD or CSV up to 64 KiB for scanned documents or a hosted demo. GitHub import reads languages and topics from non-forks in the 30 most recently pushed public repositories. The parser suggests skills, and you decide which to keep.
+Paste your skills or upload a UTF-8 TXT, MD or CSV file up to 64 KiB. The site processes uploads in memory. GitHub import reads languages and topics from non-forks in the 30 most recently pushed public repositories. The parser suggests skills, and you decide which to keep.
 
 ## Where to look
 
@@ -103,6 +103,6 @@ Create a [Render web service](https://render.com/docs/deploy-fastapi) from the I
 | Health check path | `/options` |
 | Environment variables | `PYTHON_VERSION=3.12.10` and `OPENBLAS_NUM_THREADS=1` |
 
-Deploy the service and try a search on its public URL. PDF upload is disabled on Render. Local SQLite activity can disappear on restart. For persistent shared activity, set `DATABASE_URL` to a private PostgreSQL connection string in Render.
+Deploy the service and try a search on its public URL. Local SQLite activity can disappear on restart. For persistent shared activity, set `DATABASE_URL` to a private PostgreSQL connection string in Render.
 
 Review [Render's free service limits](https://render.com/docs/free). Before opening the demo to a larger audience, add rate limits, protect the anonymous activity endpoint and monitor catalogue updates.

@@ -42,9 +42,9 @@ September contained 91 positives among 1,595 observations. XGBoost scored 0.0513
 - Reproduced the rankings and the holdout results on Python 3.13.12 with NumPy 2.5.5, pandas 3.1.2, scikit-learn 1.10.0 and XGBoost 3.4.1. The dependency files allow a range of versions. The logistic regression validation score varied slightly across environments.
 - Executed all nine notebooks with saved outputs and inspected six charts.
 - Tested 40 constructed parser examples. All matched after tuning on these examples. They are regression checks. A real résumé produced 29 suggestions, which still need user review.
-- Passed eleven automated tests covering public issue collection, path masking, extraction, uploads, filters, profile import, dismissal, activity and ranking.
+- Passed twelve automated tests covering public issue collection, path masking, extraction, uploads, filters, profile import, dismissal, activity and ranking.
 - Tested two storage paths, SQLite and an isolated temporary PostgreSQL 18 instance. Verified the public profile lookup using a public GitHub account.
-- Tested desktop and phone-width layouts in Chromium. Uploaded a PDF, changed focus, saved and dismissed issues, restored them, shared feedback, started work, revoked consent and tested an empty search.
+- Tested desktop and phone-width layouts in Chromium. Changed focus, saved and dismissed issues, restored them, shared feedback, started work, revoked consent and tested an empty search.
 - Ran 100 warm in-process FastAPI requests with five concurrent workers. Local p95 was about 61 ms. The test process used about 191 MiB at the end. Hosting latency and cold starts are unmeasured.
 - Graphify traced the ranking function to the API and tests. Its code scan excluded notebook cells and SQL, which were checked by execution.
 

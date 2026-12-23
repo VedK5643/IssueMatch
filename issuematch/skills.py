@@ -1,9 +1,6 @@
 import re
 import unicodedata
-from io import BytesIO
 from pathlib import Path
-
-from pypdf import PdfReader
 
 
 aliases = {}
@@ -43,21 +40,8 @@ def extract_skills(text):
 
 
 def read_upload(content, extension):
-    if extension == "pdf":
-        if not content.startswith(b"%PDF-"):
-            raise ValueError("Choose a text PDF.")
-        try:
-            pdf = PdfReader(BytesIO(content))
-            if pdf.is_encrypted or not 1 <= len(pdf.pages) <= 5:
-                raise ValueError
-            text = "\n".join(page.extract_text() or "" for page in pdf.pages)
-            if not text.strip():
-                raise ValueError
-            return text
-        except Exception:
-            raise ValueError("Use an unlocked text PDF of up to five pages, or paste your skills.")
-    if extension not in ["txt", "md", "csv"] or b"\x00" in content or content.startswith(b"%PDF-"):
-        raise ValueError("Choose a PDF, TXT, CSV or Markdown file.")
+    if extension not in ["txt", "md", "csv"] or b"\x00" in content:
+        raise ValueError("Choose a TXT, CSV or Markdown file.")
     try:
         return content.decode("utf-8-sig")
     except UnicodeDecodeError:

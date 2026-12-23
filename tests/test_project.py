@@ -12,7 +12,7 @@ from issuematch import activity
 from app import app
 from pipeline.collect import clean_text, get_issues
 from issuematch.recommend import rank, issues
-from issuematch.skills import extract_skills, read_upload
+from issuematch.skills import extract_skills
 
 
 client = TestClient(app)
@@ -49,12 +49,13 @@ class TestProject(unittest.TestCase):
         self.assertEqual(clean_text(r"C:\Users\example\script.py"), r"~\script.py")
 
     def test_parse(self):
-        res = client.post("/parse?extension=csv", content="sklearn, postgres, C++")
-        self.assertEqual(res.json(), ["C++", "PostgreSQL", "scikit-learn"])
-        self.assertEqual(client.post("/parse", content=b"x"*65537).status_code,413)
-        self.assertEqual(client.post("/parse?extension=exe", content=b"file").status_code,422)
-        with self.assertRaises(ValueError):
-            read_upload(b"file", "pdf")
+        for extension in ["txt", "csv", "md"]:
+            res = client.post("/parse?extension=" + extension, content="sklearn, postgres, C++")
+            self.assertEqual(res.json(), ["C++", "PostgreSQL", "scikit-learn"])
+        self.assertEqual(client.post("/parse", content=b"x"*65537).status_code, 413)
+        self.assertEqual(client.post("/parse?extension=exe", content=b"file").status_code, 422)
+        self.assertEqual(client.post("/parse", content=b"\x00Python").status_code, 422)
+        self.assertEqual(client.post("/parse", content=b"\xff").status_code, 422)
 
     def test_github(self):
         with patch("issuematch.github_profile.requests.get") as request:
