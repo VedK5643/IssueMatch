@@ -38,6 +38,12 @@ def home():
     return FileResponse("static/index.html")
 
 
+@app.get("/health")
+@app.head("/health")
+async def health():
+    return {"status": "ok"}
+
+
 @app.get("/options")
 def options():
     collected = datetime.fromisoformat(issues[0]["collected"])
