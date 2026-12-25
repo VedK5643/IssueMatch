@@ -105,6 +105,7 @@ function showProfile() {
 
 el("add").onsubmit = event => {
     event.preventDefault()
+    if (!options) return note("Wait for the catalogue to load, then try again.")
     const typed = el("skill").value.trim().toLowerCase()
     const skill = options.skills.find(name => name.toLowerCase() === typed)
     if (!skill) return note("Select a skill from the list or import several at once.")
@@ -215,8 +216,7 @@ el("sharing").onchange = async () => {
             return note("Could not remove activity. Please try again.")
         }
     }
-    showProfile()
-    if (el("saved").classList.contains("selected")) load(true)
+    load(el("saved").classList.contains("selected"))
 }
 
 function card(issue, isSaved) {
@@ -273,8 +273,12 @@ function card(issue, isSaved) {
         for (const action of ["useful","unsuitable"]) {
             const vote = element("button",action === "useful" ? "Yes" : "No","link")
             vote.onclick = async () => {
-                await record(action,[issue.id])
-                rating.textContent = "Feedback recorded."
+                try {
+                    await record(action, [issue.id])
+                    rating.textContent = "Feedback recorded."
+                } catch {
+                    note("Could not save feedback. Please try again.")
+                }
             }
             rating.append(vote)
         }
@@ -308,7 +312,11 @@ function card(issue, isSaved) {
         updateState()
         started.onclick = async () => {
             const on = working[issue.id] > Date.now()
-            await record(on ? "stop" : "working", [issue.id])
+            try {
+                await record(on ? "stop" : "working", [issue.id])
+            } catch {
+                return note("Could not update your work status. Please try again.")
+            }
             working[issue.id] = on ? 0 : Date.now() + 48*3600000
             localStorage.setItem("working", JSON.stringify(working))
             updateState()
@@ -377,7 +385,7 @@ async function load(isSaved, fromSearch = false) {
     } catch {
         if (request !== latest) return
         el("count").textContent = ""
-        result.textContent = "Could not load issues. Check the local server and try again."
+        result.textContent = "Could not load issues. Please try again."
         return
     }
     if (fromSearch && window.umami?.track) {
