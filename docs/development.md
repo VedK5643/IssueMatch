@@ -72,13 +72,15 @@ Install the development packages first. Stop the server and keep a copy of the o
 
 The collector spaces requests and respects GitHub's retry limits. A run takes several minutes. An optional `GITHUB_TOKEN` is read from the environment. A failed search leaves the previous raw file in place. Preparation writes the new CSV only after checking its size. The server loads the index on startup. After three days the UI warns about age and pauses new shared activity.
 
-The collector searches public repositories only and masks common home folder paths in issue excerpts. Review new snapshots before publishing them. Public issues can contain personal information or logs that the filters miss.
+The collector searches public repositories only and masks common home folder paths in issue excerpts. Spot-check new snapshots regularly. Public issues can contain personal information or logs that the filters miss.
 
 ### Daily GitHub Actions run
 
 GitHub schedules **Refresh issue sample** for 03:17 UTC (08:47 IST) each day. Set the repository variable `DAILY_CATALOGUE` to `yes` to enable collection or `no` to pause it. You can always use **Run workflow** to start a manual run.
 
-The workflow has read-only access. To publish a refresh, open **Actions → Refresh issue sample**, choose a successful run and download **catalogue** within two days. Extract and review `issues.csv`, replace `data/issues.csv`, then commit and push to `main`. If Render auto-deploy is off, choose **Manual Deploy → Deploy latest commit**. The app rebuilds its search index at startup.
+On `main`, the workflow collects issues, prepares the CSV and runs the tests. If the checks pass, it commits only `data/issues.csv`. Changes to the workflow file also trigger a refresh when daily updates are enabled. A failed run leaves the previous catalogue in place.
+
+Set Render **Auto-Deploy** to **On Commit** for `main` and include `data/issues.csv` if you use build filters. The app rebuilds its search index at startup. Check `/options` for the collection time and issue count.
 
 Review the ranking labels before using them to evaluate a new catalogue.
 
